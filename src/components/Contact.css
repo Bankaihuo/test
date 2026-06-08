@@ -1,0 +1,121 @@
+.contact {
+  padding: var(--section-padding);
+  position: relative;
+}
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* Contact Card */
+.contact__card {
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.contact__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+.contact__card-inner {
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: default;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.contact__card-inner {
+  cursor: pointer;
+}
+
+.contact__icon {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all var(--transition-base);
+}
+
+.contact__card:hover .contact__icon {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: currentColor;
+}
+
+.contact__info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.contact__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.contact__value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-all;
+  transition: color var(--transition-base);
+}
+
+.contact__card:hover .contact__value {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card Glow */
+.contact__card-glow {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-color, #6366f1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  pointer-events: none;
+}
+
+.contact__card:hover .contact__card-glow {
+  opacity: 0.15;
+}
+
+/* Footer */
+.contact__footer {
+  text-align: center;
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+  }
+}
